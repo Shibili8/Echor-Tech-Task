@@ -10,10 +10,12 @@ app.post("/api/transform", (req,res) =>{
         res.status(400)
         res.send("Missing sentence")
     }
+    
     if (typeof(sentence)!== "string"){
         res.status(400)
         res.send("Invalid sentence")
     }
+
 
     const inputWords = sentence.trim().split(/\s+/)
     const length = inputWords.length
@@ -29,7 +31,7 @@ app.post("/api/transform", (req,res) =>{
         "reversed_sentence": reversedSentence
     })
 
-    
+
 })
 
 const port=3000
